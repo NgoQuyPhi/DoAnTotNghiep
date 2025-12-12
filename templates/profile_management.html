@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/css/profile_management.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👤 Profile Management</h1>
+            <button class="back-btn" onclick="window.history.back()">← Back</button>
+        </div>
+
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar-container">
+                    <div class="profile-avatar" id="profileAvatar">👤</div>
+                    <div class="change-photo-btn" onclick="changePhoto()">📷</div>
+                </div>
+                <div class="profile-name" id="displayName">John Doe</div>
+                <div class="profile-email" id="displayEmail">john.doe@email.com</div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('personal')">Personal Info</button>
+                <button class="tab" onclick="switchTab('security')">Security</button>
+                <button class="tab" onclick="switchTab('notifications')">Notifications</button>
+            </div>
+
+            <!-- Personal Info Tab -->
+            <div class="tab-content active" id="personal">
+                <div class="section-title">Personal Information</div>
+                <form onsubmit="savePersonalInfo(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="firstName" value="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="lastName" value="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" value="john.doe@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" value="+1 234 567 8900">
+                    </div>
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea id="bio" placeholder="Tell us about yourself...">Love shopping and exploring new products!</textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" id="country" value="United States">
+                        </div>
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="city" value="New York">
+                        </div>
+                    </div>
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Security Tab -->
+            <div class="tab-content" id="security">
+                <div class="section-title">Change Password</div>
+                <form onsubmit="changePassword(event)">
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="save-btn">Update Password</button>
+                </form>
+
+                <div class="danger-zone">
+                    <h3>⚠️ Danger Zone</h3>
+                    <p>Once you delete your account, there is no going back. Please be certain.</p>
+                    <button class="danger-btn" onclick="deleteAccount()">Delete Account</button>
+                </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div class="tab-content" id="notifications">
+                <div class="section-title">Notification Preferences</div>
+                
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <h4>Email Notifications</h4>
+                        <p>Receive email updates about your orders and promotions</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <h4>Order Updates</h4>
+                        <p>Get notified about order status changes</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <h4>Promotional Emails</h4>
+                        <p>Receive special offers and discounts</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <h4>SMS Notifications</h4>
+                        <p>Get text messages for important updates</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-info">
+                        <h4>Newsletter</h4>
+                        <p>Weekly newsletter with product recommendations</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <button class="save-btn" style="margin-top: 30px;" onclick="saveNotifications()">Save Preferences</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-message" id="successMessage">
+        ✓ Changes saved successfully!
+    </div>
+
+    <script src="/static/js/profile_management.js"></script>
+</body>
+</html>

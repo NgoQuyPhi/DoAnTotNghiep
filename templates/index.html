@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <title>ShopHub - Your Shopping Destination</title>
+    
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🛍️ ShopHub</div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+            {{if .isauth}}
+            <div class="user-icon" onclick="toggleUserPanel()">
+            👤
+            </div>
+            {{else}}
+            <div class="login-link"><a href="/user/login">Login</a></div>
+            {{end}}
+            <!-- Cart Toggle Button -->
+            <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-badge" id="cartBadge">0</span>
+            </div>
+        </header>
+        <!-- User Menu Panel-->
+        <div class="user-panel" id="userPanel">
+            
+            <div class="user-panel-header">
+                <button class="close-btn-user" onclick="hideUserPanel()">&times;</button>
+                <div class="user-avatar">👤</div>
+                <div class="user-name">{{.first_name}} {{.name}}</div>
+                <div class="user-email">{{.email}}</div>
+            </div>
+            <div class="user-panel-items">
+                <div class="user-panel-item">
+                    <a href="#dashboard" class="user-menu-item">
+                    <span class="menu-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#orders" class="user-menu-item">
+                    <span class="menu-icon">📦</span>
+                    <span>My Orders</span>
+                </a>
+                <a href="#wishlist" class="user-menu-item">
+                    <span class="menu-icon">❤️</span>
+                    <span>Wishlist</span>
+                </a>
+                <a href="/user/edit_profile" class="user-menu-item">
+                    <span class="menu-icon">⚙️</span>
+                    <span>Edit Profile</span>
+                </a>
+                <div class="user-menu-divider"></div>
+                <a href="/user/logout" class="user-menu-item logout">
+                    <span class="menu-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+                
+                </div>
+            </div>
+        </div>
+        <!-- Cart Panel -->
+        <div class="cart-panel" id="cartPanel">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-btn" onclick="hideCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+            </div>
+            <div class="cart-footer" id="cartFooter">
+                <div class="total">
+                    <span>Total:</span>
+                    <span id="totalPrice">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+        <div class="categories">
+            <button class="category-btn active" onclick="filterProducts('all')">All</button>
+            <button class="category-btn" onclick="filterProducts('electronics')">Electronics</button>
+            <button class="category-btn" onclick="filterProducts('fashion')">Fashion</button>
+            <button class="category-btn" onclick="filterProducts('home')">Home</button>
+            <button class="category-btn" onclick="filterProducts('sports')">Sports</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="notification" id="notification">
+        Added to cart! 🎉
+        </div>
+    </div>
+    
+
+    <script src="static/js/script.js"></script>
+    <scrips src="static/js/cart.js"></script>
+</body>
+</html>
